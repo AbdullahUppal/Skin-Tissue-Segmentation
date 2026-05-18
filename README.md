@@ -1,5 +1,8 @@
 # Skin Tissue Segmentation
 
+## ⚠️ Implementation Status
+**Deep learning implementation is currently pending.**
+
 ## Overview
 This project performs grayscale skin tissue image segmentation using value-set based masking logic derived from training masks.
 
@@ -83,6 +86,3 @@ If you want a folder named Result instead, update the output path in main.py acc
 
 ## Author
 Abdullah Uppal
-
-## Implementation Status
-Deep learning implementation is currently pending.
