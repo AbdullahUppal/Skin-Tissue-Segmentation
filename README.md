@@ -83,3 +83,6 @@ If you want a folder named Result instead, update the output path in main.py acc
 
 ## Author
 Abdullah Uppal
+
+## Implementation Status
+Deep learning implementation is currently pending.
