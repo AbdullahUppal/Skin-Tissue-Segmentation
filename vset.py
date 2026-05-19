@@ -2,7 +2,7 @@ import cv2 as cv
 import os
 import numpy as np
 
-from constant import TRAIN_FILES, TRAIN_MASKS
+from constant import TRAIN_FILES, TRAIN_MASKS, TEST_MASKS
 from calc import calculations
 
 class Vset:
@@ -53,7 +53,10 @@ class Vset:
         
     def get_vset_safe_segmented_data(self, test_files_path, result_path):
         background_vset, keratin_vset, Epidermis_vset, dermis_vset, dermal_epidermal_vset = self.getall_vset()
+        background_vset, keratin_vset, Epidermis_vset, dermis_vset, dermal_epidermal_vset = self.normalize_vset(background_vset), self.normalize_vset(keratin_vset), self.normalize_vset(Epidermis_vset), self.normalize_vset(dermis_vset), self.normalize_vset(dermal_epidermal_vset)
         pics = os.listdir(test_files_path)
+        dice_sum = 0
+        dice = {}
         for z in range(0, len(test_files_path)):
             cv.imwrite(result_path + pics[z], calculations.ccaf(test_files_path + pics[z], background_vset, [0, 0, 0]))
             cv.imwrite(result_path + pics[z], calculations.ccaf(test_files_path + pics[z], Epidermis_vset, [160, 48, 112]))
@@ -61,7 +64,14 @@ class Vset:
             cv.imwrite(result_path + pics[z], calculations.ccaf(test_files_path + pics[z], keratin_vset, [224, 224, 224]))
             cv.imwrite(result_path + pics[z], calculations.ccaf(test_files_path + pics[z], dermal_epidermal_vset, [224, 224, 224]))
         
-        return self.normalize_vset(background_vset), self.normalize_vset(keratin_vset), self.normalize_vset(Epidermis_vset), self.normalize_vset(dermis_vset), self.normalize_vset(dermal_epidermal_vset)
+             
+            dice_co = calculations.dice_coefficient(result_path + pics[z], TEST_MASKS + pics[z])
+            dice[str(pics[z])] = dice_co
+            dice_sum += dice_co
+
+        avg_dice_co = dice_sum / len(dice)
+
+        return avg_dice_co
 
     
     def normalize_vset(self, vset):

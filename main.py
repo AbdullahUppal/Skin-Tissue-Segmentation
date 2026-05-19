@@ -2,7 +2,7 @@ from vset import Vset
 from calc import calculations
 import torch
 
-from constant import TEST_FILES, TEST_MASKS
+from constant import TEST_FILES
         
 
 if __name__ == "__main__":
@@ -18,7 +18,10 @@ if __name__ == "__main__":
     data = Vset()
     calc = calculations()
 
-    data.get_vset_safe_segmented_data(TEST_FILES, "./results/")
+    dice = data.get_vset_safe_segmented_data(TEST_FILES, "./results/")
+
+    print(f"Dice Coefficient: {dice}")
+
 
     
 
